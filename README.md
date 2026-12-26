@@ -3,6 +3,8 @@
 A countdown timer for the macOS menu bar. When the time is up, a window appears
 above all other apps and a sound plays until you react.
 
+<img src="docs/images/panel.png" width="326" alt="The panel of Menubar Timer: fields for duration and label, presets, a running timer with 33:21 left">
+
 - Several timers at once, each with an optional name
 - The menu bar shows the remaining time of the timer that ends next
 - Pause, resume, repeat, or add 5 minutes
@@ -77,7 +79,10 @@ Add `--zap` to the last command to delete your timers and settings as well.
 
 ## Use
 
-Click the hourglass, type a duration and press Return, or click a preset.
+Click the hourglass, type a duration and press Return, or click a preset. The
+menu bar then shows the remaining time:
+
+<img src="docs/images/menu-bar.png" width="142" alt="Hourglass in the menu bar, next to it 32:57">
 
 | You type     | Duration              |
 | ------------ | --------------------- |
@@ -98,6 +103,8 @@ when you close the lid. If a timer ends during sleep or while the app is closed,
 the alert appears on wake or at the next launch and says when the timer ended.
 
 **Settings:** edit the presets and switch launch at login on or off.
+
+<img src="docs/images/settings.png" width="440" alt="The settings: a switch for launch at login and the list of presets">
 
 If the hourglass is missing, the menu bar may be full. On a MacBook with a
 notch, macOS hides items that do not fit.
