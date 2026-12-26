@@ -17,10 +17,8 @@ You need a Mac with Apple silicon and macOS 27 or later.
 1. Download the DMG from the
    [latest release](https://github.com/JahnTech/menubar-timer/releases/latest).
 2. Open it and drag **Menubar Timer** to **Applications**.
-3. Open the app from **Applications**. macOS blocks it at first, because it is
-   not notarized by Apple. Close the warning.
-4. Open **System Settings > Privacy & Security**, scroll down to the message
-   about Menubar Timer, click **Open Anyway** and confirm.
+3. Open the app from **Applications**. macOS blocks it at first:
+   [allow the app to open](#allow-the-app-to-open).
 
 An hourglass appears in the menu bar. There is no Dock icon.
 
@@ -33,15 +31,41 @@ If you do not want to trust a ready-made app, you can
 
 **Update:** the app does not look for new versions. Quit it, download the new
 release and replace the app in **Applications**. Your timers and settings stay.
-macOS may block the new version once more.
+macOS blocks every new version once: [allow it](#allow-the-app-to-open) again.
 
 **Remove:** switch off **Launch at login** in the settings, quit the app and
 move it to the Trash.
 
+### Allow the app to open
+
+macOS blocks the app, because it is not registered with Apple yet. You have to
+allow it once after every installation and every update.
+
+1. Open **Menubar Timer** from **Applications**. This warning appears. Click
+   **Done**, not the blue button, which would delete the app.
+
+   <img src="docs/images/warning.png" width="290" alt="Warning: “Menubar Timer” Not Opened, with the buttons Move to Trash and Done">
+
+2. Click the Apple logo in the top left corner of the screen and choose
+   **System Settings**.
+3. Click **Privacy & Security** on the left and scroll down to **Security**.
+   Next to the message about Menubar Timer, click **Open Anyway**.
+
+   <img src="docs/images/open-anyway.png" width="481" alt="The section Security: “Menubar Timer” was blocked to protect your Mac, with the button Open Anyway">
+
+4. macOS asks once more. Click **Open Anyway**, again not the blue button. If
+   macOS asks for it, enter the password that you use to log in to your Mac.
+
+   <img src="docs/images/confirm.png" width="290" alt="Question: Open “Menubar Timer”? with the buttons Move to Trash, Open Anyway and Done">
+
+**There is no message about Menubar Timer?** macOS shows it only for about an
+hour. Open the app again and click **Done**, then the message is back.
+
 ### Homebrew
 
 If you use [Homebrew](https://brew.sh), it can do the download and the updates.
-Steps 3 and 4 above are still needed.
+You still have to [allow the app to open](#allow-the-app-to-open), also after an
+update.
 
 ```sh
 brew install --cask jahntech/tap/menubar-timer
