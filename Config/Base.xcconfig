@@ -1,0 +1,11 @@
+// Signing defaults. "-" signs the app for this Mac only and needs no Apple
+// account. To sign with your own certificate, create Config/Local.xcconfig
+// (ignored by Git) with these two lines:
+//
+//   DEVELOPMENT_TEAM = <your team ID>
+//   CODE_SIGN_IDENTITY = Apple Development
+
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+
+#include? "Local.xcconfig"
