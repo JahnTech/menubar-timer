@@ -3,14 +3,15 @@
 A countdown timer for the macOS menu bar. When the time is up, a window appears
 above all other apps and a sound plays until you react.
 
-<img src="docs/images/panel.png" width="326" alt="The panel of Menubar Timer: fields for duration and label, presets, a running timer with 33:21 left">
+<img src="docs/images/panel.png" width="366" alt="The panel of Menubar Timer: fields for duration and label, presets, a running timer with 4:57 left, and the buttons Settings, About and Quit">
 
 - Several timers at once, each with an optional name
 - The menu bar shows the remaining time of the timer that ends next
 - Pause, resume, repeat, or add 5 minutes
 - The alert also appears over full-screen apps and while a Focus is on
 - Timers survive quitting the app and restarting the Mac
-- No network access, no tracking, no third-party code
+- No tracking, no third-party code, and no network access unless you let the app
+  [check for new versions](#check-for-new-versions)
 
 ## Install
 
@@ -22,7 +23,8 @@ You need a Mac with Apple silicon and macOS 27 or later.
 3. Open the app from **Applications**. macOS blocks it at first:
    [allow the app to open](#allow-the-app-to-open).
 
-An hourglass appears in the menu bar. There is no Dock icon.
+An hourglass appears in the menu bar. The app shows up in the Dock and in Cmd-Tab
+only while its settings or the About window are open.
 
 The release also offers the app as a ZIP. Move the unpacked app to
 **Applications** before you open it for the first time: the first launch adds it
@@ -31,8 +33,9 @@ to your login items from where it is. You can switch this off in its settings.
 If you do not want to trust a ready-made app, you can
 [build it yourself](#build-it-yourself).
 
-**Update:** the app does not look for new versions. Quit it, download the new
-release and replace the app in **Applications**. Your timers and settings stay.
+**Update:** quit the app, download the new release and replace the app in
+**Applications**. Your timers and settings stay. The app can
+[tell you about new versions](#check-for-new-versions).
 macOS blocks every new version once: [allow it](#allow-the-app-to-open) again.
 
 **Remove:** switch off **Launch at login** in the settings, quit the app and
@@ -77,6 +80,9 @@ brew uninstall --cask menubar-timer
 
 Add `--zap` to the last command to delete your timers and settings as well.
 
+The app can [tell you about new versions](#check-for-new-versions) and then shows
+the command for the update.
+
 ## Use
 
 Click the hourglass, type a duration and press Return, or click a preset. The
@@ -102,12 +108,35 @@ follows the system volume, so a muted Mac stays silent.
 when you close the lid. If a timer ends during sleep or while the app is closed,
 the alert appears on wake or at the next launch and says when the timer ended.
 
-**Settings:** edit the presets and switch launch at login on or off.
+**Settings:** edit the presets, and switch launch at login and the check for new
+versions on or off.
 
-<img src="docs/images/settings.png" width="440" alt="The settings: a switch for launch at login and the list of presets">
+<img src="docs/images/settings.png" width="440" alt="The settings: switches for launch at login and for the check for new versions, the installed version with the button Check Now, the list of presets, and the button Done">
+
+**About:** this window shows the installed version and links to the releases, the
+list of problems, the project and the license. The button next to the version
+copies the details that help with a problem report: the versions of the app and
+of macOS, and whether you installed the app with Homebrew or by hand.
+
+<img src="docs/images/about.png" width="452" alt="The window About Menubar Timer: icon, version, links to What’s New, Report a Problem, Project on GitHub and License, and the button Done">
 
 If the hourglass is missing, the menu bar may be full. On a MacBook with a
 notch, macOS hides items that do not fit.
+
+### Check for new versions
+
+The app can look for a new version once a day. This is off until you switch it
+on in the settings. **Check Now** looks once, also while the switch is off. Next
+to it, the settings show the installed version.
+
+If there is a new version, the panel says so, and the settings show how to get
+it: a link to the release or, if you installed the app with Homebrew, the
+command for the update. The app does not download or install anything itself.
+
+The check asks GitHub, where the releases are. As with every request on the web,
+GitHub sees your IP address, the name of the app, the version of the system and
+your preferred languages. The app sends nothing else. Without the check, it does
+not use the network at all.
 
 ## Languages
 
@@ -161,9 +190,10 @@ xcodebuild test -project MenubarTimer.xcodeproj -scheme MenubarTimer \
 | ----------------------- | ------------------------------------------------- |
 | `MenubarTimer/Timers`   | Timer logic without any interface                 |
 | `MenubarTimer/Presets`  | The saved presets                                 |
-| `MenubarTimer/Views`    | Menu bar panel and settings                       |
+| `MenubarTimer/Views`    | Menu bar panel, settings and About window         |
 | `MenubarTimer/Alert`    | Alert window and sound                            |
 | `MenubarTimer/System`   | Sleep and launch at login                         |
+| `MenubarTimer/Updates`  | The check for new versions                        |
 | `MenubarTimerTests`     | Automated tests                                   |
 
 Bug reports and suggestions are welcome as GitHub issues. This repository

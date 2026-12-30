@@ -5,10 +5,15 @@ import SwiftUI
 struct MenubarTimerApp: App {
     @State private var model: AppModel
     @State private var launchAtLogin: LaunchAtLogin
+    @State private var updateCheck: UpdateCheck
 
     init() {
         let sleepBlocker = SleepBlocker()
-        let model = AppModel(store: .forThisLaunch, keepAwake: sleepBlocker.update)
+        let model = AppModel(
+            presets: PresetList(defaults: TimerStore.forThisLaunch.defaults),
+            store: .forThisLaunch,
+            keepAwake: sleepBlocker.update
+        )
         model.alert = AlertWindow(timers: model.timers)
         Self.on(NSWorkspace.willSleepNotification, model.macWillSleep)
         Self.on(NSWorkspace.didWakeNotification, model.macDidWake)
@@ -20,6 +25,10 @@ struct MenubarTimerApp: App {
         launchAtLogin.enableOnFirstLaunch()
         #endif
         _launchAtLogin = State(initialValue: launchAtLogin)
+
+        let updateCheck = UpdateCheck(defaults: TimerStore.forThisLaunch.defaults)
+        updateCheck.start()
+        _updateCheck = State(initialValue: updateCheck)
     }
 
     private static func on(_ name: Notification.Name, _ action: @escaping @MainActor @Sendable () -> Void) {
@@ -30,15 +39,38 @@ struct MenubarTimerApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            TimerPanel(timers: model.timers, presets: model.presets)
+            TimerPanel(timers: model.timers, presets: model.presets, newVersion: updateCheck.newVersion)
         } label: {
             MenuBarLabel(status: model.status)
         }
         .menuBarExtraStyle(.window)
 
-        Settings {
-            SettingsView(presets: model.presets, launchAtLogin: launchAtLogin)
+        Window("About Menubar Timer", id: AboutView.windowID) {
+            AboutView(version: updateCheck.installedVersion, installation: updateCheck.installation)
         }
+        .windowResizability(.contentSize)
+        .defaultPosition(.center)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+        .commands { AppMenus() }
+
+        Settings {
+            SettingsView(presets: model.presets, launchAtLogin: launchAtLogin, updateCheck: updateCheck)
+        }
+    }
+}
+
+/// The menus at the top of the screen, visible while a window is open.
+private struct AppMenus: Commands {
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some Commands {
+        // The usual item opens a window that macOS makes itself.
+        CommandGroup(replacing: .appInfo) {
+            Button("About Menubar Timer") { openWindow(id: AboutView.windowID) }
+        }
+        // There are no help pages. `CmdTabListing` hides the empty menu.
+        CommandGroup(replacing: .help) {}
     }
 }
 

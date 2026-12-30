@@ -4,8 +4,10 @@ import SwiftUI
 struct TimerPanel: View {
     let timers: TimerList
     let presets: PresetList
+    let newVersion: String?
 
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
     @State private var durationText = ""
     @State private var label = ""
     @State private var showsHint = false
@@ -19,10 +21,16 @@ struct TimerPanel: View {
                 timerRows
             }
             Divider()
+            if let newVersion {
+                Button(action: showSettings) {
+                    Label("Version \(newVersion) is available.", systemImage: "arrow.down.circle")
+                }
+                .buttonStyle(.link)
+            }
             footer
         }
         .padding()
-        .frame(width: 300)
+        .frame(width: 320)
         .onAppear { durationIsFocused = true }
     }
 
@@ -72,17 +80,22 @@ struct TimerPanel: View {
 
     private var footer: some View {
         HStack {
-            Button("Settings…") {
-                openSettings()
-                // Without a Dock icon the app is not in front by itself, and
-                // the window would open behind other windows.
-                NSApplication.shared.activate()
-            }
-            .keyboardShortcut(",")
+            Button("Settings…", action: showSettings)
+                .keyboardShortcut(",")
+            Spacer()
+            Button("About", action: showAbout)
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q")
         }
+    }
+
+    private func showSettings() {
+        CmdTabListing.open { openSettings() }
+    }
+
+    private func showAbout() {
+        CmdTabListing.open { openWindow(id: AboutView.windowID) }
     }
 
     private func startTypedDuration() {
